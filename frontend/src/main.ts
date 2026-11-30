@@ -1,11 +1,12 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import ElementPlus from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 
 import 'normalize.css/normalize.css'
-import 'element-plus/dist/index.css'
 import 'nprogress/nprogress.css'
+
+// Element Plus auto style injection handled by unplugin-vue-components resolver
+// (no need to import element-plus/dist/index.css for on-demand)
 
 import '@/assets/styles/index.scss'
 import '@/icons'
@@ -27,6 +28,5 @@ app.component('hamburger', Hamburger)
 
 app.use(createPinia())
 app.use(router)
-app.use(ElementPlus, { locale: zhCn })
 
 app.mount('#app')

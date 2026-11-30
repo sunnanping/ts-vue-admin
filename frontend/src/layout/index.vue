@@ -42,11 +42,9 @@ function handleClickOutside() {
 </template>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/mixin.scss';
 @import '@/assets/styles/variables.scss';
 
 .app-wrapper {
-  @include clearfix;
   position: relative;
   height: 100%;
   width: 100%;

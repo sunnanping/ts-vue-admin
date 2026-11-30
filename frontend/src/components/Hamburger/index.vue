@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppStore } from '@/stores/app'
+import { storeToRefs } from 'pinia'
 
 const appStore = useAppStore()
-
-const hamburger = computed(() => appStore.sidebar.opened)
+const { sidebar } = storeToRefs(appStore)
 
 function toggle() {
   appStore.toggleSideBar()
@@ -12,9 +12,8 @@ function toggle() {
 </script>
 
 <template>
-  <div class="hamburger-container" :class="{ 'is-active': !hamburger }" @click="toggle">
-    <line-to-left v-if="hamburger" class="hamburger-icon" />
-    <line-to-right v-else class="hamburger-icon" />
+  <div class="hamburger-container" :class="{ 'is-active': !sidebar.opened }" @click="toggle">
+    <svg-icon icon-class="hamburger" class="hamburger-icon" />
   </div>
 </template>
 
@@ -22,12 +21,23 @@ function toggle() {
 .hamburger-container {
   line-height: 46px;
   height: 100%;
-  float: left;
   cursor: pointer;
   transition: background 0.3s;
+  padding: 0 16px;
 
   &:hover {
     background: rgba(0, 0, 0, 0.025);
+  }
+}
+
+.hamburger-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s;
+
+  &.is-active {
+    transform: rotate(180deg);
   }
 }
 </style>

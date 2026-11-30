@@ -1,5 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import type { RouteRecordRaw, Router } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
 import Layout from '@/layout/index.vue'
 
 /**
@@ -122,16 +122,8 @@ export const constantRoutes: RouteRecordRaw[] = [
   {
     path: '/external-link',
     component: Layout,
-    children: [
-      {
-        path: 'https://panjiachen.github.io/vue-element-admin-site/#/',
-        name: 'ExternalLink',
-        component: () => import('@/views/404.vue'),
-        meta: { title: 'External Link', icon: 'link' }
-      }
-    ]
+    meta: { hidden: true }
   },
-  // 404 must be placed at the end
   { path: '/:pathMatch(.*)*', redirect: '/404', meta: { hidden: true } }
 ]
 
@@ -140,10 +132,5 @@ const router = createRouter({
   scrollBehavior: () => ({ top: 0 }),
   routes: constantRoutes
 })
-
-export function resetRouter() {
-  // Vue Router 4 doesn't support matcher reassignment like v3
-  // We reset by navigating to a safe state instead
-}
 
 export default router

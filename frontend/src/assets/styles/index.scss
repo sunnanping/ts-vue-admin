@@ -1,5 +1,4 @@
-@use './variables' as *;
-@use './mixin' as *;
+@use './sidebar' as *;
 
 html,
 body,
@@ -13,14 +12,10 @@ body {
     'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: #303133;
 }
 
 a {
   text-decoration: none;
   color: inherit;
-}
-
-// Global scrollbar
-.main-container {
-  @include scrollBar;
 }

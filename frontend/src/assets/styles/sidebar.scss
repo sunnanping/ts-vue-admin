@@ -1,0 +1,69 @@
+@use './variables' as *;
+@use './mixin' as *;
+
+// Sidebar base styles
+.sidebar-container {
+  transition: width 0.28s;
+  width: $sideBarWidth !important;
+  background-color: $sideBarBg;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1001;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  &.hideSidebar {
+    width: $sideBarMobileWidth !important;
+  }
+
+  .el-menu {
+    border: none;
+    height: 100%;
+    width: 100% !important;
+  }
+
+  .el-sub-menu__title,
+  .el-menu-item {
+    .svg-icon {
+      margin-right: 12px;
+    }
+  }
+}
+
+.main-container {
+  min-height: 100vh;
+  transition: margin-left 0.28s;
+  margin-left: $sideBarWidth;
+  position: relative;
+}
+
+.hideSidebar .main-container {
+  margin-left: $sideBarMobileWidth;
+}
+
+.mobile .main-container {
+  margin-left: 0 !important;
+}
+
+.app-container {
+  padding: 20px;
+}
+
+// Transition
+.fade-transform-leave-active,
+.fade-transform-enter-active {
+  transition: all 0.5s;
+}
+
+.fade-transform-enter-from {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}

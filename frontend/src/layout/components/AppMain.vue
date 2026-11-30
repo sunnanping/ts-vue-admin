@@ -15,8 +15,10 @@ import { RouterView } from 'vue-router'
 </template>
 
 <style lang="scss" scoped>
+@import '@/assets/styles/variables.scss';
+
 .app-main {
-  min-height: calc(100vh - 50px);
+  min-height: calc(100vh - $navbarHeight);
   width: 100%;
   position: relative;
   overflow: hidden;
