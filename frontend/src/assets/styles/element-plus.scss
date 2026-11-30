@@ -1,5 +1,47 @@
-@use './variables' as *;
+// 覆盖 Element Plus 默认样式，尽量 1:1 对齐原版 element-ui.scss
 
-.vertical-menu-patch {
-  min-width: $sideBarWidth !important;
+// Breadcrumb 内部链接字重调轻
+.el-breadcrumb__inner,
+.el-breadcrumb__inner a {
+  font-weight: 400 !important;
+}
+
+// Upload 隐藏原生 file input
+.el-upload {
+  input[type='file'] {
+    display: none !important;
+  }
+}
+
+.el-upload__input {
+  display: none;
+}
+
+// Dialog 居中修复（fixes transform on body:fixed 布局）
+.el-dialog {
+  transform: none;
+  left: 0;
+  position: relative;
+  margin: 0 auto;
+}
+
+// Upload 容器内 dragger 撑满宽度
+.upload-container {
+  .el-upload {
+    width: 100%;
+    .el-upload-dragger {
+      width: 100%;
+      height: 200px;
+    }
+  }
+}
+
+// Dropdown 菜单内 router-link 显示为 block
+.el-dropdown-menu a {
+  display: block;
+}
+
+// Date picker 范围分隔符宽度修复
+.el-range-separator {
+  box-sizing: content-box;
 }

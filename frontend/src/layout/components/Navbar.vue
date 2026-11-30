@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAppStore } from '@/stores/app'
 import { useUserStore } from '@/stores/user'
-import { ElMessageBox, ElMessage } from 'element-plus'
 import Breadcrumb from '@/components/Breadcrumb/index.vue'
 
 const route = useRoute()
@@ -18,18 +17,8 @@ function toggleSideBar() {
 }
 
 async function handleLogout() {
-  try {
-    await ElMessageBox.confirm('Are you sure to log out?', 'Confirm', {
-      confirmButtonText: 'Yes',
-      cancelButtonText: 'No',
-      type: 'warning'
-    })
-    await userStore.logout()
-    ElMessage.success('Log out successfully')
-    router.push(`/login?redirect=${route.path}`)
-  } catch {
-    // cancelled
-  }
+  await userStore.logout()
+  router.push(`/login?redirect=${route.path}`)
 }
 </script>
 
@@ -38,16 +27,31 @@ async function handleLogout() {
     <div class="hamburger-container" @click="toggleSideBar">
       <svg-icon icon-class="hamburger" class="hamburger" :class="{ 'is-active': !sidebar.opened }" />
     </div>
-    <breadcrumb />
+
+    <breadcrumb class="breadcrumb-container" />
+
     <div class="right-menu">
       <el-dropdown trigger="click">
-        <span class="user-info">
-          <img :src="userStore.avatar" class="avatar" alt="avatar" />
-          <span class="username">{{ userStore.name || 'Admin' }}</span>
-        </span>
+        <div class="avatar-wrapper">
+          <img :src="userStore.avatar || 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png'" class="user-avatar" alt="avatar" />
+          <svg class="el-icon-caret-bottom" viewBox="0 0 1024 1024" width="14" height="14">
+            <path d="M512 714.667c-8.533 0-17.067-2.134-23.467-8.534l-256-256c-12.8-12.8-12.8-34.133 0-46.933s34.134-12.8 46.934 0L512 635.733l232.533-232.533c12.8-12.8 34.134-12.8 46.934 0s12.8 34.133 0 46.933l-256 256c-6.4 6.4-14.934 8.534-23.467 8.534z" fill="currentColor"/>
+          </svg>
+        </div>
         <template #dropdown>
           <el-dropdown-menu>
-            <el-dropdown-item @click="handleLogout">Log out</el-dropdown-item>
+            <router-link to="/" class="user-dropdown-link">
+              <el-dropdown-item>Home</el-dropdown-item>
+            </router-link>
+            <a target="_blank" href="https://github.com/PanJiaChen/vue-admin-template/" class="user-dropdown-link">
+              <el-dropdown-item>Github</el-dropdown-item>
+            </a>
+            <a target="_blank" href="https://panjiachen.github.io/vue-element-admin-site/#/" class="user-dropdown-link">
+              <el-dropdown-item>Docs</el-dropdown-item>
+            </a>
+            <el-dropdown-item divided @click="handleLogout">
+              <span style="display: block">Log Out</span>
+            </el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>
@@ -64,15 +68,15 @@ async function handleLogout() {
   box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
   display: flex;
   align-items: center;
-  padding: 0 16px;
 }
 
 .hamburger-container {
   line-height: 46px;
   height: 100%;
+  padding: 0 16px;
   cursor: pointer;
   transition: background 0.3s;
-  padding: 0 16px;
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
     background: rgba(0, 0, 0, 0.025);
@@ -90,26 +94,40 @@ async function handleLogout() {
   }
 }
 
-.right-menu {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
+.breadcrumb-container {
+  flex: 1;
 }
 
-.user-info {
+.right-menu {
   display: flex;
   align-items: center;
-  cursor: pointer;
+  margin-right: 30px;
 
-  .avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-  }
+  .avatar-wrapper {
+    margin-top: 5px;
+    position: relative;
 
-  .username {
-    margin-left: 8px;
-    font-size: 14px;
+    .user-avatar {
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .el-icon-caret-bottom {
+      cursor: pointer;
+      position: absolute;
+      right: -20px;
+      top: 25px;
+      font-size: 12px;
+      color: #909399;
+    }
   }
+}
+
+.user-dropdown-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
 }
 </style>

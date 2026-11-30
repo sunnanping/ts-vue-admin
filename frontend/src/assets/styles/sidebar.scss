@@ -32,15 +32,21 @@
       }
     }
 
+    // 叶子菜单选中 → 激活色（Element Plus .el-menu-item.is-active）
     .el-menu-item.is-active > span,
     .el-menu-item.is-active {
+      color: $menuActiveText !important;
+    }
+
+    // 子菜单所在路径激活时，子菜单标题文字也变浅（原版 .is-active>.el-submenu__title）
+    .el-sub-menu.is-active > .el-sub-menu__title {
       color: $subMenuActiveText !important;
     }
 
-    // 嵌套子菜单背景色（Element Plus 用 --el-menu-bg 控制）
+    // 嵌套子菜单弹层（Element Plus 用 --el-menu-bg 控制）
     .el-menu--popup {
       background-color: $subMenuBg !important;
-      max-height: 70vh;
+      max-height: 100vh;
       overflow-y: auto;
 
       &::-webkit-scrollbar-track-piece {
@@ -55,7 +61,7 @@
       }
     }
 
-    // 多级子菜单 hover 更深
+    // 多级子菜单背景 + hover 更深
     .el-menu .el-menu-item {
       background-color: $subMenuBg !important;
       min-width: $sideBarWidth !important;
@@ -106,20 +112,28 @@
   }
 }
 
-.app-container {
-  padding: 20px;
-}
+// 垂直 popup 子菜单 hover 统一背景色（原版 .el-menu--vertical .nest-menu）
+.el-menu--vertical {
+  & .nest-menu .el-sub-menu > .el-sub-menu__title,
+  & .el-menu-item {
+    &:hover {
+      background-color: $menuHover !important;
+    }
+  }
 
-// 页面切换 transition
-.fade-transform-leave-active,
-.fade-transform-enter-active {
-  transition: all 0.5s;
-}
-.fade-transform-enter-from {
-  opacity: 0;
-  transform: translateX(-30px);
-}
-.fade-transform-leave-to {
-  opacity: 0;
-  transform: translateX(30px);
+  &.el-menu--popup {
+    max-height: 100vh;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar-track-piece {
+      background: #d3dce6;
+    }
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #99a9bf;
+      border-radius: 20px;
+    }
+  }
 }
