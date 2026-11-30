@@ -1,5 +1,3 @@
-import { createApp } from 'vue'
-
 const modules = import.meta.glob('./svg/*.svg', { eager: true })
 
 export default function SvgIcon() {

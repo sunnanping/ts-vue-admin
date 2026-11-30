@@ -1,6 +1,5 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
 
 import 'normalize.css/normalize.css'
 import 'nprogress/nprogress.css'

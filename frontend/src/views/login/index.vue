@@ -18,7 +18,7 @@ const loginRules = {
   username: [
     { required: true, message: 'Please input your username', trigger: 'blur' },
     {
-      validator: (_rule: unknown, value: string, callback: (err?: Error) => void) => {
+      validator: (_rule: unknown, value: string, callback: (_?: Error) => void) => {
         if (!validUsername(value)) {
           callback(new Error('Please enter the correct user name'))
         } else {
