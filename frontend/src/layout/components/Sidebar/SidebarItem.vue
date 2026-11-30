@@ -10,15 +10,22 @@ const visibleChildren = computed(() =>
   (props.item.children || []).filter(child => !child.meta?.hidden)
 )
 
+// 是否只有一个可见子项（原版 hasOneShowingChild 的核心判定）
 const hasOneShowingChild = computed(() => visibleChildren.value.length === 1)
 const onlyChild = computed(() => visibleChildren.value[0])
+
+// 强制显示 submenu：即使只有一个可见子项也展开子菜单
+// 原版 item.alwaysShow === true 时覆盖 hasOneShowingChild 逻辑
+const alwaysShow = computed(() => props.item.meta?.alwaysShow === true)
 
 function isExternal(path: unknown): boolean {
   return typeof path === 'string' && /^https?:\/\//.test(path)
 }
 
 // 叶子菜单：优先级 —— 外链 http path > 有 component 的子项 > item 自身有 component
+// 注：alwaysShow=true 时 leaf 返回 null，强制显示 el-sub-menu
 const leaf = computed(() => {
+  if (alwaysShow.value) return null
   // 单个子项场景
   if (hasOneShowingChild.value) {
     const child = onlyChild.value
