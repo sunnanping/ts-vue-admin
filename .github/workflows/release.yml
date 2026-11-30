@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+# Only one release workflow at a time
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-tag:
+    name: Build + Upload Artifacts
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install deps
+        working-directory: frontend
+        run: npm ci
+
+      - name: Validate
+        working-directory: frontend
+        run: |
+          npx vue-tsc -b
+          npm run lint -- --max-warnings=0
+          npm run test -- --reporter=basic
+          npm run build
+
+      - name: Rename dist artifacts with version
+        working-directory: frontend
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          Compress-Archive -Path dist -DestinationPath "vue-admin-template-${tag}-dist.zip"
+          Copy-Item "vue-admin-template-${tag}-dist.zip" "${{ github.workspace }}/"
+        shell: pwsh
+
+      - name: Create GitHub Release + Upload
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            frontend/dist/**
+            frontend/vue-admin-template-*-dist.zip
+          generate_release_notes: true
