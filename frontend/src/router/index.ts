@@ -122,7 +122,13 @@ export const constantRoutes: RouteRecordRaw[] = [
   {
     path: '/external-link',
     component: Layout,
-    meta: { hidden: true }
+    children: [
+      {
+        path: 'https://panjiachen.github.io/vue-element-admin-site/#/',
+        component: () => import('@/views/404.vue'),
+        meta: { title: 'External Link', icon: 'link' }
+      } as RouteRecordRaw
+    ]
   },
   { path: '/:pathMatch(.*)*', redirect: '/404', meta: { hidden: true } }
 ]

@@ -9,8 +9,6 @@
 </template>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
-
 .logo-container {
   height: $sideBarLogoHeight;
   line-height: $sideBarLogoHeight;

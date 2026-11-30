@@ -42,8 +42,6 @@ function handleClickOutside() {
 </template>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
-
 .app-wrapper {
   position: relative;
   height: 100%;
