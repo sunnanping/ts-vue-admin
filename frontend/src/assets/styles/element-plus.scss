@@ -1,0 +1,5 @@
+@use './variables' as *;
+
+.vertical-menu-patch {
+  min-width: $sideBarWidth !important;
+}

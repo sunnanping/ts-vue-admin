@@ -1,68 +1,124 @@
 @use './variables' as *;
 @use './mixin' as *;
 
-// Sidebar base styles
-.sidebar-container {
-  transition: width 0.28s;
-  width: $sideBarWidth !important;
-  background-color: $sideBarBg;
-  height: 100%;
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1001;
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  &.hideSidebar {
-    width: $sideBarMobileWidth !important;
-  }
-
-  .el-menu {
-    border: none;
+#app {
+  .sidebar-container {
+    transition: width 0.28s;
+    width: $sideBarWidth !important;
+    background-color: $menuBg;
     height: 100%;
-    width: 100% !important;
-  }
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1001;
+    overflow-x: hidden;
+    overflow-y: auto;
 
-  .el-sub-menu__title,
-  .el-menu-item {
+    .el-menu {
+      border: none;
+      height: 100%;
+      width: 100% !important;
+    }
+
     .svg-icon {
-      margin-right: 12px;
+      margin-right: 16px;
+    }
+
+    .el-sub-menu__title,
+    .el-menu-item {
+      &:hover {
+        background-color: $menuHover !important;
+      }
+    }
+
+    .el-menu-item.is-active > span,
+    .el-menu-item.is-active {
+      color: $subMenuActiveText !important;
+    }
+
+    // 嵌套子菜单背景色（Element Plus 用 --el-menu-bg 控制）
+    .el-menu--popup {
+      background-color: $subMenuBg !important;
+      max-height: 70vh;
+      overflow-y: auto;
+
+      &::-webkit-scrollbar-track-piece {
+        background: #d3dce6;
+      }
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: #99a9bf;
+        border-radius: 20px;
+      }
+    }
+
+    // 多级子菜单 hover 更深
+    .el-menu .el-menu-item {
+      background-color: $subMenuBg !important;
+      min-width: $sideBarWidth !important;
+
+      &:hover {
+        background-color: $subMenuHover !important;
+      }
     }
   }
-}
 
-.main-container {
-  min-height: 100vh;
-  transition: margin-left 0.28s;
-  margin-left: $sideBarWidth;
-  position: relative;
-}
+  .main-container {
+    min-height: 100%;
+    transition: margin-left 0.28s;
+    margin-left: $sideBarWidth;
+    position: relative;
+  }
 
-.hideSidebar .main-container {
-  margin-left: $sideBarMobileWidth;
-}
+  .hideSidebar {
+    .sidebar-container {
+      width: 54px !important;
+    }
+    .main-container {
+      margin-left: 54px;
+    }
+  }
 
-.mobile .main-container {
-  margin-left: 0 !important;
+  .withoutAnimation {
+    .main-container,
+    .sidebar-container {
+      transition: none;
+    }
+  }
+
+  // 移动端 drawer
+  &.mobile {
+    .main-container {
+      margin-left: 0;
+    }
+    .sidebar-container {
+      transition: transform 0.28s;
+      width: $sideBarWidth !important;
+    }
+    &.hideSidebar .sidebar-container {
+      pointer-events: none;
+      transition-duration: 0.3s;
+      transform: translate3d(-$sideBarWidth, 0, 0);
+    }
+  }
 }
 
 .app-container {
   padding: 20px;
 }
 
-// Transition
+// 页面切换 transition
 .fade-transform-leave-active,
 .fade-transform-enter-active {
   transition: all 0.5s;
 }
-
 .fade-transform-enter-from {
   opacity: 0;
   transform: translateX(-30px);
 }
-
 .fade-transform-leave-to {
   opacity: 0;
   transform: translateX(30px);

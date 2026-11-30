@@ -1,21 +1,49 @@
+@use './variables' as *;
+@use './mixin' as *;
 @use './sidebar' as *;
+@use './element-plus' as *;
 
-html,
-body,
-#app {
+html, body, #app {
   height: 100%;
-  width: 100%;
+  box-sizing: border-box;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-    'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   color: #303133;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+  cursor: pointer;
+
+  &:focus, &:hover {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+}
+
+div:focus {
+  outline: none;
+}
+
+.clearfix {
+  &:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: ' ';
+    clear: both;
+    height: 0;
+  }
 }

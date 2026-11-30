@@ -1,15 +1,15 @@
-// Variables
+// Layout
 $sideBarWidth: 210px !default;
 $sideBarMobileWidth: 54px !default;
-$subMenuTitleHeight: 50px !default;
-$sideBarLogoHeight: 50px !default;
-
 $navbarHeight: 50px !default;
-$appMainPadding: 20px !default;
 
-// Colors
-$sideBarBg: #304156 !default;
-$sideBarSubMenuBg: #263445 !default;
-$sideBarActiveText: #409EFF !default;
-$sideBarText: #bfcbd9 !default;
-$sideBarHoverText: #f0f0f0 !default;
+// Sidebar colors (matches original vue-admin-template)
+$menuText: #bfcbd9 !default;
+$menuActiveText: #409eff !default;
+$subMenuActiveText: #f4f4f5 !default;
+
+$menuBg: #304156 !default;
+$menuHover: #263445 !default;
+
+$subMenuBg: #1f2d3d !default;
+$subMenuHover: #001528 !default;

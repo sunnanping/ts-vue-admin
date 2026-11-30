@@ -42,28 +42,9 @@ function handleSelect(index: string) {
 
 <style lang="scss" scoped>
 .sidebar-container {
-  transition: width 0.28s;
-  width: 210px !important;
-  background-color: #304156;
-  height: 100%;
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1001;
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  .el-menu {
-    border: none;
-    height: 100%;
-    width: 100% !important;
-  }
-
   .logo-container {
     height: 50px;
     line-height: 50px;
-    background: #263445;
     text-align: center;
 
     .title {
