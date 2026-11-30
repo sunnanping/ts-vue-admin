@@ -9,6 +9,7 @@
     "build:prod": "vue-tsc -b && vite build --mode production",
     "build:stage": "vue-tsc -b && vite build --mode staging",
     "preview": "vite preview",
+    "preview:mock": "vue-tsc -b && vite build --mode preview && vite preview --mode preview",
     "lint": "eslint . --ext .js,.ts,.vue --max-warnings 20",
     "lint:fix": "eslint . --ext .js,.ts,.vue --fix",
     "format": "prettier --write \"src/**/*.{ts,vue,scss}\"",

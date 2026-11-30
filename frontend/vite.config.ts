@@ -17,7 +17,8 @@ export default defineConfig(({ command }) => {
         iconDirs: [resolve('src/icons/svg')],
         symbolId: 'icon-[name]'
       }),
-      viteMockServe({ mockPath: 'mock', enable: command === 'serve' }),
+      // 开发 + preview 都启用 mock；只有纯 build dist 不启用（dist 要对接真实后端）
+      viteMockServe({ mockPath: 'mock', enable: command !== 'build' }),
       AutoImport({
         resolvers: [ElementPlusResolver()],
         imports: ['vue', 'vue-router', 'pinia'],
