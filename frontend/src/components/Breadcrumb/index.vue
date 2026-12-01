@@ -12,7 +12,7 @@ const matched = computed(() => {
 })
 
 function isLink(path: string): boolean {
-  if (!path) return false
+  // 模板侧已用 item.path && 短路，进入此函数时 path 必为非空字符串
   return /^https?:\/\//.test(path)
 }
 </script>

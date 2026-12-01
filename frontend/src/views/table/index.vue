@@ -1,30 +1,18 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { list } from '@/api/table'
+import type { TableItem } from '@/api/table'
 
-interface Row {
-  id: number
-  date: string
-  name: string
-  address: string
-}
-
-interface TableResponse {
-  code: number
-  data: { total: number; items: Row[] }
-}
-
-const tableData = ref<Row[]>([])
+const tableData = ref<TableItem[]>([])
 const total = ref(0)
 const page = ref(1)
 const limit = ref(10)
 
 async function fetchData() {
-  const res = (await list({ page: page.value, limit: limit.value })) as unknown as TableResponse
-  if (res.code === 20000) {
-    tableData.value = res.data.items
-    total.value = res.data.total
-  }
+  // res 类型为 ApiResponse<TableListData>，非 20000 已由拦截器统一 reject
+  const res = await list({ page: page.value, limit: limit.value })
+  tableData.value = res.data.items
+  total.value = res.data.total
 }
 
 onMounted(fetchData)

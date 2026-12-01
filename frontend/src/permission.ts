@@ -11,7 +11,7 @@ const whiteList = ['/login']
 
 router.beforeEach(async (to, _from, next) => {
   NProgress.start()
-  document.title = getPageTitle(to.meta.title as string)
+  document.title = getPageTitle(to.meta.title)
 
   const hasToken = getToken()
 
@@ -29,7 +29,7 @@ router.beforeEach(async (to, _from, next) => {
           next()
         } catch (error) {
           await userStore.resetToken()
-          ElMessage.error((error as Error).message || 'Has Error')
+          ElMessage.error(error instanceof Error ? error.message : 'Has Error')
           next(`/login?redirect=${to.path}`)
           NProgress.done()
         }

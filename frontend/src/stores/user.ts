@@ -1,32 +1,25 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { login as apiLogin, logout as apiLogout, getInfo as apiGetInfo } from '@/api/user'
+import type { LoginParams } from '@/api/user'
 import { getToken, setToken, removeToken } from '@/utils/auth'
-
-interface LoginResponse {
-  code: number
-  data: { token: string }
-}
-
-interface UserInfoResponse {
-  code: number
-  data: { name: string; avatar: string }
-}
 
 export const useUserStore = defineStore('user', () => {
   const token = ref<string>(getToken() || '')
   const name = ref<string>('')
   const avatar = ref<string>('')
 
-  async function login(userInfo: { username: string; password: string }) {
+  async function login(userInfo: LoginParams) {
     const username = userInfo.username.trim()
-    const res = (await apiLogin({ username, password: userInfo.password })) as unknown as LoginResponse
+    // res 类型为 ApiResponse<LoginData>，由 api 层泛型提供
+    const res = await apiLogin({ username, password: userInfo.password })
     token.value = res.data.token
     setToken(res.data.token)
   }
 
   async function getInfo() {
-    const res = (await apiGetInfo(token.value)) as unknown as UserInfoResponse
+    // res 类型为 ApiResponse<UserInfoData>
+    const res = await apiGetInfo(token.value)
     if (!res.data) {
       throw new Error('Verification failed, please Login again.')
     }

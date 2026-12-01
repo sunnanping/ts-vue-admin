@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
+import { useRouter } from 'vue-router'
 import { useSettingsStore } from '@/stores/settings'
 import { constantRoutes } from '@/router'
 import SidebarItem from './SidebarItem.vue'
 
+const router = useRouter()
 const settingsStore = useSettingsStore()
 const { sidebarLogo } = storeToRefs(settingsStore)
 
@@ -11,10 +13,14 @@ function isExternal(path: string): boolean {
   return /^https?:\/\//.test(path)
 }
 
-// 统一处理菜单 select：http 前缀 → window.open 新标签页
+// 统一处理菜单 select：http 前缀 → window.open 新标签页；内部路由 → router.push
 function handleSelect(index: string) {
   if (isExternal(index)) {
     window.open(index, '_blank', 'noopener,noreferrer')
+    return
+  }
+  if (router.currentRoute.value.path !== index) {
+    router.push(index).catch(() => undefined)
   }
 }
 </script>

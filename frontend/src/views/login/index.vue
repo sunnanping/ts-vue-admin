@@ -3,7 +3,7 @@ import { ref, reactive } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
-import { validUsername } from '@/utils/validate'
+import { loginRules } from './rules'
 
 const route = useRoute()
 const router = useRouter()
@@ -13,26 +13,6 @@ const loginForm = reactive({
   username: 'admin',
   password: '111111'
 })
-
-const loginRules = {
-  username: [
-    { required: true, message: 'Please input your username', trigger: 'blur' },
-    {
-      validator: (_rule: unknown, value: string, callback: (_?: Error) => void) => {
-        if (!validUsername(value)) {
-          callback(new Error('Please enter the correct user name'))
-        } else {
-          callback()
-        }
-      },
-      trigger: 'blur'
-    }
-  ],
-  password: [
-    { required: true, message: 'Please input your password', trigger: 'blur' },
-    { min: 6, message: 'The password can not be less than 6 digits', trigger: 'blur' }
-  ]
-}
 
 const formRef = ref()
 const loading = ref(false)
@@ -59,7 +39,7 @@ async function handleLogin() {
     ElMessage.success('Login successful')
     router.push({ path: redirect.value || '/' })
   } catch (error) {
-    ElMessage.error((error as Error).message || 'Login failed')
+    ElMessage.error(error instanceof Error ? error.message : 'Login failed')
   } finally {
     loading.value = false
   }

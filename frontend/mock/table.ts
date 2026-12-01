@@ -20,8 +20,9 @@ export default [
     method: 'get',
     response: ({ query }: { query: { page: number; limit: number } }) => {
       const list = generateData(100)
-      const page = query.page || 1
-      const limit = query.limit || 10
+      // URL query 为字符串，必须显式转数值，否则 start + limit 会字符串拼接
+      const page = Number(query.page) || 1
+      const limit = Number(query.limit) || 10
       const start = (page - 1) * limit
       const end = start + limit
       return {
