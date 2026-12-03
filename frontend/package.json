@@ -2,6 +2,8 @@
   "name": "frontend",
   "private": true,
   "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": "sunnanping <sunnanping@126.com>",
   "type": "module",
   "scripts": {
     "dev": "vite --port 9528",
