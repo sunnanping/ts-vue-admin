@@ -1,8 +1,8 @@
-# Vue Admin Template · 单元测试用例说明
+# TS Vue Admin · 单元测试用例说明
 
 | 项目 | 内容 |
 |------|------|
-| 文档名称 | VueAdminTemplate-单元测试用例说明 |
+| 文档名称 | TSVueAdmin-单元测试用例说明 |
 | 版本 | v1.0 |
 | 编制日期 | 2026-12-01 |
 | 承接文档 | UAT 测试报告 v1.0（同目录）；TypeScript 重构优势分析报告 v1.1 |

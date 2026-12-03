@@ -1,8 +1,8 @@
-# Vue Admin Template · UAT 测试方案
+# TS Vue Admin · UAT 测试方案
 
 | 项目 | 内容 |
 |------|------|
-| 文档名称 | VueAdminTemplate-UAT测试方案 |
+| 文档名称 | TSVueAdmin-UAT测试方案 |
 | 版本 | v0.1 |
 | 编制日期 | 2026-12-01 |
 | 承接文档 | TS 重构优势分析报告 v1.1（02-solution-implementation） |

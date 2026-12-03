@@ -12,6 +12,6 @@ describe('stores/settings', () => {
     expect(store.title).toBe(defaultSettings.title)
     expect(store.fixedHeader).toBe(false)
     expect(store.sidebarLogo).toBe(false)
-    expect(store.title).toBe('Vue Admin Template')
+    expect(store.title).toBe('TS Vue Admin')
   })
 })

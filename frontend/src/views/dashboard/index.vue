@@ -14,7 +14,7 @@ onMounted(() => {
           <template #header>
             <span>Welcome</span>
           </template>
-          <p>Welcome to Vue Admin Template!</p>
+          <p>Welcome to TS Vue Admin!</p>
           <p>This is a Vue 3 + TypeScript + Vite + Element Plus refactor.</p>
         </el-card>
       </el-col>

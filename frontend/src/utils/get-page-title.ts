@@ -1,4 +1,4 @@
-const title = 'Vue Admin Template'
+const title = 'TS Vue Admin'
 
 export default function getPageTitle(pageTitle?: string): string {
   if (pageTitle) {

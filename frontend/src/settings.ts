@@ -1,5 +1,5 @@
 export default {
-  title: 'Vue Admin Template',
+  title: 'TS Vue Admin',
   fixedHeader: false,
   sidebarLogo: false
 }

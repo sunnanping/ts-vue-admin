@@ -1,8 +1,8 @@
-# Vue Admin Template · Vue3+TS 全量重构 产品需求文档（PRD）
+# TS Vue Admin · Vue3+TS 全量重构 产品需求文档（PRD）
 
 | 项目 | 内容 |
 |------|------|
-| 文档名称 | Vue Admin Template 重构项目 产品需求文档 PRD |
+| 文档名称 | TS Vue Admin 重构项目 产品需求文档 PRD |
 | 版本 | v0.1 |
 | 编制日期 | 2026-12-01 |
 | 承接 BRD | BRD v0.1（同目录） |

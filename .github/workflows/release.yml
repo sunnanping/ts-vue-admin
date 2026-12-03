@@ -42,8 +42,8 @@ jobs:
         working-directory: frontend
         run: |
           $tag = $env:GITHUB_REF_NAME
-          Compress-Archive -Path dist -DestinationPath "vue-admin-template-${tag}-dist.zip"
-          Copy-Item "vue-admin-template-${tag}-dist.zip" "${{ github.workspace }}/"
+          Compress-Archive -Path dist -DestinationPath "ts-vue-admin-${tag}-dist.zip"
+          Copy-Item "ts-vue-admin-${tag}-dist.zip" "${{ github.workspace }}/"
         shell: pwsh
 
       - name: Create GitHub Release + Upload
@@ -51,5 +51,5 @@ jobs:
         with:
           files: |
             frontend/dist/**
-            frontend/vue-admin-template-*-dist.zip
+            frontend/ts-vue-admin-*-dist.zip
           generate_release_notes: true

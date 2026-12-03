@@ -1,8 +1,8 @@
-# Vue Admin Template · TS 性能优化总结报告
+# TS Vue Admin · TS 性能优化总结报告
 
 | 项目 | 内容 |
 |------|------|
-| 文档名称 | VueAdminTemplate-TS性能优化总结报告 |
+| 文档名称 | TSVueAdmin-TS性能优化总结报告 |
 | 版本 | v1.0 |
 | 编制日期 | 2026-12-01 |
 | 覆盖范围 | TS 性能优化实施计划 v1.0-v1.2 全过程（P0/P1/P2 + SFC 转换开销专项） |

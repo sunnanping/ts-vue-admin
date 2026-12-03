@@ -1,6 +1,6 @@
-# Vue Admin Template · Vue3+TS 重构
+# TS Vue Admin · Vue3+TS 重构
 
-PanJiaChen/vue-admin-template 的 Vue 2 → Vue 3 全量重构版本。
+PanJiaChen/ts-vue-admin 的 Vue 2 → Vue 3 全量重构版本。
 
 ## 技术栈
 
@@ -85,7 +85,7 @@ frontend/
 
 ## 视觉还原
 
-完整对齐源项目 vue-admin-template 深蓝色主题：
+完整对齐源项目 ts-vue-admin 深蓝色主题：
 
 | Token | 值 | 用途 |
 |---|---|---|
@@ -130,4 +130,4 @@ rollupOptions.external：`['vue', 'vue-router', 'pinia', 'axios', 'js-cookie', '
 
 ---
 
-*重构于 2026-12-01 · 承接 PanJiaChen/vue-admin-template v4.4.0*
+*重构于 2026-12-01 · 承接 PanJiaChen/ts-vue-admin v4.4.0*

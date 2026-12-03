@@ -1,8 +1,8 @@
-# Vue Admin Template · 单元测试覆盖率报告
+# TS Vue Admin · 单元测试覆盖率报告
 
 | 项目 | 内容 |
 |------|------|
-| 文档名称 | VueAdminTemplate-单元测试覆盖率报告 |
+| 文档名称 | TSVueAdmin-单元测试覆盖率报告 |
 | 版本 | v1.0 |
 | 编制日期 | 2026-12-01 |
 | 承接文档 | 单元测试用例说明 v1.0（同目录） |
@@ -65,7 +65,7 @@
 
 - **发现方式**：单测模拟 `ElMessageBox.confirm` 返回 reject（用户点 Cancel），vitest 捕获到 unhandled rejection——生产代码 `.then()` 后无 `.catch`
 - **影响**：用户在"重新登录"弹窗点取消，控制台产生 Uncaught (in promise)，可能触发全局错误上报误报
-- **修复**：`[src/utils/request.ts](file:///D:/project/trae/ui/vue-admin-template/frontend/src/utils/request.ts)` confirm 链尾追加 `.catch(() => undefined)`（与 Sidebar handleSelect 的 push catch 模式一致）
+- **修复**：`[src/utils/request.ts](file:///D:/project/trae/ui/ts-vue-admin/frontend/src/utils/request.ts)` confirm 链尾追加 `.catch(() => undefined)`（与 Sidebar handleSelect 的 push catch 模式一致）
 - **回归**：对应 4 个用例（50008/50012/50014 + 取消场景）通过，全量重跑无 unhandled error
 
 ## 缺陷-2：settings store 普通值 state 导致 sidebarLogo 永不生效（stores/settings.ts）
@@ -73,7 +73,7 @@
 - **发现方式**：为覆盖 `v-if="sidebarLogo"` true 分支，赋值 `settingsStore.sidebarLogo = true` 后挂载，logo 容器仍未渲染；探针证实 store 值已是 true，但模板经 `storeToRefs` 拿到的引用不更新
 - **根因**：Pinia setup store 以**普通值**（非 `ref`）返回 state——值不进入响应式 state，`storeToRefs()` 解构结果不是响应式 ref，模板永远读到初始值
 - **影响**：`sidebarLogo: true` 配置下侧边栏 Logo 永远不渲染（layout 的 fixedHeader 因直接读 proxy 恰好正常，掩盖了问题）
-- **修复**：`[src/stores/settings.ts](file:///D:/project/trae/ui/vue-admin-template/frontend/src/stores/settings.ts)` 三个 state 全部改为 `ref()` 返回
+- **修复**：`[src/stores/settings.ts](file:///D:/project/trae/ui/ts-vue-admin/frontend/src/stores/settings.ts)` 三个 state 全部改为 `ref()` 返回
 - **回归**：sidebarLogo true/false 双分支用例通过；settings store 全量用例通过
 
 ## 附带清理

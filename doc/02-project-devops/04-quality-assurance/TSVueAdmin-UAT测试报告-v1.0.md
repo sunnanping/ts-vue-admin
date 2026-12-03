@@ -1,8 +1,8 @@
-# Vue Admin Template · UAT 测试报告
+# TS Vue Admin · UAT 测试报告
 
 | 项目 | 内容 |
 |------|------|
-| 文档名称 | VueAdminTemplate-UAT测试报告 |
+| 文档名称 | TSVueAdmin-UAT测试报告 |
 | 版本 | v1.0 |
 | 编制日期 | 2026-12-01 |
 | 承接文档 | UAT 测试方案 v0.1（同目录） |
@@ -59,15 +59,15 @@ UAT 共发现 **2 个真实产品缺陷**，均为自动化执行暴露、人工
 
 - **现象**：点击 Example → Table 菜单，路由被重定向至 404，无法进入 Table 页。
 - **根因链**（两个叠加缺陷）：
-  1. [Sidebar/index.vue](file:///D:/project/trae/ui/vue-admin-template/frontend/src/layout/components/Sidebar/index.vue) 的 `handleSelect` 仅处理外链 `window.open`，内部路由分支缺失，点击菜单无任何导航；
-  2. 补上 `router.push(index)` 后仍 404：[SidebarItem.vue](file:///D:/project/trae/ui/vue-admin-template/frontend/src/layout/components/Sidebar/SidebarItem.vue) 菜单 `index` 使用路由相对 path（`table` 而非 `/example/table`），`push('table')` 从 `/dashboard` 相对解析为 `/table` → 匹配 catchall → 404。重构时丢失了原版模板的 `basePath` 路径解析链。
+  1. [Sidebar/index.vue](file:///D:/project/trae/ui/ts-vue-admin/frontend/src/layout/components/Sidebar/index.vue) 的 `handleSelect` 仅处理外链 `window.open`，内部路由分支缺失，点击菜单无任何导航；
+  2. 补上 `router.push(index)` 后仍 404：[SidebarItem.vue](file:///D:/project/trae/ui/ts-vue-admin/frontend/src/layout/components/Sidebar/SidebarItem.vue) 菜单 `index` 使用路由相对 path（`table` 而非 `/example/table`），`push('table')` 从 `/dashboard` 相对解析为 `/table` → 匹配 catchall → 404。重构时丢失了原版模板的 `basePath` 路径解析链。
 - **修复**：`handleSelect` 补内部路由 `router.push`；`SidebarItem` 增加 `basePath` prop 与 `resolvePath` 拼接（递归传递 `resolvePath(item.path)`），恢复原版 `path.resolve` 语义，深层嵌套（menu1-2-1 等）全链路正确。
 - **诊断方法**：对比"直接 URL 访问成功 vs 菜单点击 404"二分定位到导航层；DOM 实测 el-menu-item 行为。
 
 ## DEF-02 Mock 分页参数字符串拼接致 90 行脏数据（中）
 
 - **现象**：点击第 2 页后表格渲染 90 行（预期 10 行），active 状态正确。
-- **根因**：[mock/table.ts](file:///D:/project/trae/ui/vue-admin-template/frontend/mock/table.ts) 未转换 URL query 的字符串类型：`start + limit` 中 `limit="10"` 触发字符串拼接（`10 + "10" = "1010"`），`slice(10, 1010)` 返回 90 条；第 1 页因 `0 + "10" = "010"` → 10 碰巧正常，属于典型隐蔽型类型缺陷。
+- **根因**：[mock/table.ts](file:///D:/project/trae/ui/ts-vue-admin/frontend/mock/table.ts) 未转换 URL query 的字符串类型：`start + limit` 中 `limit="10"` 触发字符串拼接（`10 + "10" = "1010"`），`slice(10, 1010)` 返回 90 条；第 1 页因 `0 + "10" = "010"` → 10 碰巧正常，属于典型隐蔽型类型缺陷。
 - **修复**：`Number(query.page) || 1`、`Number(query.limit) || 10` 显式数值转换。
 - **价值**：恰好验证了 TS 类型改进之外，mock 层同样需要类型纪律；该缺陷在 TS strict 下（query 声明为 number）依然存在，因为运行时数据类型不受编译期约束——**外部输入边界必须运行时校验**。
 

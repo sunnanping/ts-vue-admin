@@ -1,8 +1,8 @@
-# Vue Admin Template · TS 性能优化实施计划
+# TS Vue Admin · TS 性能优化实施计划
 
 | 项目 | 内容 |
 |------|------|
-| 文档名称 | VueAdminTemplate-TS性能优化实施计划 |
+| 文档名称 | TSVueAdmin-TS性能优化实施计划 |
 | 版本 | v1.1 |
 | 编制日期 | 2026-12-01 |
 | 方案依据 | 《TS性能优化思路与方案-v1.0》（doc/_archive/） |

@@ -43,7 +43,7 @@ async function handleLogout() {
             <router-link to="/" class="user-dropdown-link">
               <el-dropdown-item>Home</el-dropdown-item>
             </router-link>
-            <a target="_blank" href="https://github.com/PanJiaChen/vue-admin-template/" class="user-dropdown-link">
+            <a target="_blank" href="https://github.com/PanJiaChen/ts-vue-admin/" class="user-dropdown-link">
               <el-dropdown-item>Github</el-dropdown-item>
             </a>
             <a target="_blank" href="https://panjiachen.github.io/vue-element-admin-site/#/" class="user-dropdown-link">

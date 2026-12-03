@@ -1,14 +1,14 @@
-# Vue Admin Template · Vue3+TS 全量重构 业务需求文档（BRD）
+# TS Vue Admin · Vue3+TS 全量重构 业务需求文档（BRD）
 
 | 项目 | 内容 |
 |------|------|
-| 文档名称 | Vue Admin Template 重构项目业务需求 BRD |
+| 文档名称 | TS Vue Admin 重构项目业务需求 BRD |
 | 版本 | v0.1 |
 | 编制日期 | 2026-12-01 |
-| 源项目 | PanJiaChen/vue-admin-template v4.4.0（Vue 2） |
+| 源项目 | PanJiaChen/ts-vue-admin v4.4.0（Vue 2） |
 | 目标技术栈 | Vue 3 + TypeScript + Vite + Element Plus + Pinia + Vue Router 4 |
-| 目标路径 | `D:\project\trae\ui\vue-admin-template` |
-| 原始路径 | `D:\project\ui\vue\study\vue-admin-template` |
+| 目标路径 | `D:\project\trae\ui\ts-vue-admin` |
+| 原始路径 | `D:\project\ui\vue\study\ts-vue-admin` |
 
 ## 变更历史
 
@@ -22,7 +22,7 @@
 
 ### 1.1 业务背景
 
-vue-admin-template 是国内最广泛使用的 Vue 后台管理模板之一（GitHub 24.5k+ Stars），作为 vue-element-admin 的精简版，被大量企业内部系统和 SaaS 产品作为起点。但该项目当前基于 Vue 2 + Vue CLI（Webpack），已停止活跃维护，无法享受 Vue 3 Composition API、Script Setup、Vite HMR 等现代化生态红利。
+ts-vue-admin 是国内最广泛使用的 Vue 后台管理模板之一（GitHub 24.5k+ Stars），作为 vue-element-admin 的精简版，被大量企业内部系统和 SaaS 产品作为起点。但该项目当前基于 Vue 2 + Vue CLI（Webpack），已停止活跃维护，无法享受 Vue 3 Composition API、Script Setup、Vite HMR 等现代化生态红利。
 
 ### 1.2 战略目标
 
@@ -198,7 +198,7 @@ vue-admin-template 是国内最广泛使用的 Vue 后台管理模板之一（Gi
 | ID | 需求 | 优先级 | 验收标准 |
 |----|------|--------|----------|
 | BR-I01 | auth.ts：Token 的 get/set/remove | Must | Cookie 读写封装 |
-| BR-I02 | get-page-title.ts：title 拼接 | Must | `Vue Admin Template - ${route.meta.title}` |
+| BR-I02 | get-page-title.ts：title 拼接 | Must | `TS Vue Admin - ${route.meta.title}` |
 | BR-I03 | validate.ts：validUsername | Should | 用户名正则校验 |
 
 #### J · 视图页面
@@ -281,4 +281,4 @@ vue-admin-template 是国内最广泛使用的 Vue 后台管理模板之一（Gi
 
 ---
 
-*BRD v0.1 · 2026-12-01 · 承接源项目 vue-admin-template v4.4.0 全量功能*
+*BRD v0.1 · 2026-12-01 · 承接源项目 ts-vue-admin v4.4.0 全量功能*
