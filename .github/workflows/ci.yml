@@ -33,17 +33,27 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      # P1 增量缓存：tsbuildinfo 命中后 type-check 只做差异检查（实测热跑 -12%）
+      - name: Cache tsbuildinfo
+        uses: actions/cache@v4
+        with:
+          path: frontend/tsconfig.*.tsbuildinfo
+          key: tsbuildinfo-${{ matrix.os }}-${{ matrix.node }}-${{ hashFiles('frontend/tsconfig.*.json') }}-${{ github.sha }}
+          restore-keys: |
+            tsbuildinfo-${{ matrix.os }}-${{ matrix.node }}-${{ hashFiles('frontend/tsconfig.*.json') }}-
+            tsbuildinfo-${{ matrix.os }}-${{ matrix.node }}-
+
       - name: Type check (vue-tsc strict)
         working-directory: frontend
-        run: npx vue-tsc -b
+        run: npm run type-check
 
       - name: Lint (0 errors required)
         working-directory: frontend
         run: npm run lint -- --max-warnings=0
 
-      - name: Unit tests (Vitest, 28 tests)
+      - name: Unit tests + coverage gate (129 tests, 100% thresholds)
         working-directory: frontend
-        run: npm run test -- --reporter=basic
+        run: npm run test:coverage
 
       - name: Build (production)
         working-directory: frontend
