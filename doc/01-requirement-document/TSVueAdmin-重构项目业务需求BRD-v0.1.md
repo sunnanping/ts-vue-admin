@@ -3,18 +3,20 @@
 | 项目 | 内容 |
 |------|------|
 | 文档名称 | TS Vue Admin 重构项目业务需求 BRD |
-| 版本 | v0.1 |
-| 编制日期 | 2026-12-01 |
-| 源项目 | PanJiaChen/ts-vue-admin v4.4.0（Vue 2） |
-| 目标技术栈 | Vue 3 + TypeScript + Vite + Element Plus + Pinia + Vue Router 4 |
-| 目标路径 | `D:\project\trae\ui\ts-vue-admin` |
-| 原始路径 | `D:\project\ui\vue\study\ts-vue-admin` |
+| 版本 | v0.2 |
+| 编制日期 | 2026-12-03 |
+| 源项目 | PanJiaChen/vue-admin-template v4.4.0（Vue 2） |
+| 目标技术栈 | Vue 3.5 + TypeScript 6 + Vite 8 + Element Plus 2.14 + Pinia 4 + Vue Router 4 |
+| 目标路径 | `D:\project\trae\ui\vue-admin-template`（前端工程在 `frontend/`） |
+| 原始路径 | `D:\project\ui\vue\study\vue-admin-template` |
+| 包管理器 | npm（`frontend/package-lock.json`） |
 
 ## 变更历史
 
 | 日期 | 版本 | 变更内容 | 依据 |
 |------|------|----------|------|
 | 2026-12-01 | v0.1 | 首版，需求基线 | 源项目全量扫描 |
+| 2026-12-03 | v0.2 | 修正元信息：源项目名 ts-vue-admin→vue-admin-template、目标/原始路径、包管理器 pnpm→npm、技术栈版本号对齐 `package.json` 实测；G3 增补实测值 | 文档元信息核查（对照 frontend/package.json 与实际目录） |
 
 ---
 
@@ -30,7 +32,7 @@ ts-vue-admin 是国内最广泛使用的 Vue 后台管理模板之一（GitHub 2
 |------|------|----------|--------|
 | G1 | 完整功能等价 | 源项目所有可访问页面、交互、API Mock 全部可运行 | 100% 功能覆盖 |
 | G2 | 技术栈升级 | Vue 3.5 + TS + Vite 6 + Element Plus + Pinia | 无 Vue 2 依赖残留 |
-| G3 | 构建性能提升 | 冷启动时间、构建时间对比源项目 | 冷启动 ≤ 2s，构建 ≤ 15s |
+| G3 | 构建性能提升 | 冷启动时间、构建时间对比源项目 | 目标：冷启动 ≤ 2s，构建 ≤ 15s；2026-12-03 实测：`vite build` 16.7s，dev ready 约 44s（Windows 冷启动，含 vite-plugin-mock 依赖扫描，二次启动显著下降） |
 | G4 | 开发体验提升 | TypeScript 全链路类型安全 | 源码 `.ts` / `<script setup lang="ts">` 覆盖率 100% |
 
 ### 1.3 非目标（明确不做）
@@ -57,7 +59,7 @@ ts-vue-admin 是国内最广泛使用的 Vue 后台管理模板之一（GitHub 2
 
 | 编号 | 角色 | 触发点 | 主路径 | 结束标志 |
 |------|------|--------|--------|----------|
-| S1 | U1 | 创建新项目 | 克隆模板 → pnpm install → pnpm dev → 访问 localhost | 首页 Dashboard 正常渲染 |
+| S1 | U1 | 创建新项目 | 克隆模板 → `npm install` → `npm run dev` → 访问 localhost:9528 | 登录页/Dashboard 正常渲染 |
 | S2 | U2 | 新增业务页面 | 在 views 下新建 Vue 文件 → 在 router 注册 → 自动出现在 Sidebar | 页面在菜单可导航、浏览器可访问 |
 | S3 | U1 | 配置 API 地址 | 修改 `.env.development` VITE_BASE_API → 重新 dev | 请求正确路由到后端 |
 | S4 | U2 | 用户登录 | 打开 /login → 输入 admin / 111111 → 点击登录 | Token 写入 Cookie、跳转 / |
@@ -129,7 +131,7 @@ ts-vue-admin 是国内最广泛使用的 Vue 后台管理模板之一（GitHub 2
 
 | ID | 需求 | 优先级 | 验收标准 |
 |----|------|--------|----------|
-| BR-A01 | 使用 Vite 作为构建工具，替代 Vue CLI/Webpack | Must | `pnpm dev` 启动成功、HMR 可用 |
+| BR-A01 | 使用 Vite 作为构建工具，替代 Vue CLI/Webpack | Must | `npm run dev` 启动成功、HMR 可用 |
 | BR-A02 | main.ts 作为应用入口，通过 createApp 挂载 Vue 实例 | Must | 入口文件为 .ts、使用 Vue 3 官方 API |
 | BR-A03 | 全局注册 Element Plus 与 SVG Icon | Must | 无需手动 import 即可使用 el-* 和 svg-icon |
 
@@ -169,7 +171,7 @@ ts-vue-admin 是国内最广泛使用的 Vue 后台管理模板之一（GitHub 2
 |----|------|--------|----------|
 | BR-E01 | axios 实例 + request interceptor 注入 X-Token | Must | 每个请求自动携带 Token |
 | BR-E02 | response interceptor 处理业务 code ≠ 20000 | Must | 错误提示、Token 过期强制登出 |
-| BR-E03 | Mock Server 替代 | Must | `pnpm dev` 时 Mock 数据自动注入 |
+| BR-E03 | Mock Server 替代 | Must | `npm run dev` 时 Mock 数据自动注入 |
 | BR-E04 | 环境变量 VITE_BASE_API 区分开发/生产 | Must | `.env.development` / `.env.production` 可独立配置 |
 
 #### F · UI 组件库
@@ -249,13 +251,13 @@ ts-vue-admin 是国内最广泛使用的 Vue 后台管理模板之一（GitHub 2
 
 | 交付物 | 验收标准 |
 |--------|----------|
-| Vite 脚手架 | `pnpm dev` 启动无 error，显示空白页 + Header |
+| Vite 脚手架 | `npm run dev` 启动无 error，显示空白页 + Header |
 | Element Plus 注册 | `<el-button>` 渲染正常 |
 | Pinia Store | 空 Store 可定义、可在组件中 useStore |
 | 基础路由 | `/login` 可访问 |
-| TypeScript 配置 | `pnpm build` 无类型错误 |
+| TypeScript 配置 | `npm run build` 无类型错误 |
 
-**退出标准**：冷启动 ≤ 3s、`pnpm build` 产物可访问
+**退出标准**：冷启动 ≤ 3s、`npm run build` 产物可访问
 
 ### MS-1 核心框架 + 登录闭环
 

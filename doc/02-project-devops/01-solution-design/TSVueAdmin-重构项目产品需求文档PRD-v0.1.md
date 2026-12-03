@@ -3,17 +3,18 @@
 | 项目 | 内容 |
 |------|------|
 | 文档名称 | TS Vue Admin 重构项目 产品需求文档 PRD |
-| 版本 | v0.1 |
-| 编制日期 | 2026-12-01 |
-| 承接 BRD | BRD v0.1（同目录） |
-| 技术栈 | Vue 3.5 + TypeScript 5 + Vite 6 + Element Plus 2.9 + Pinia 2 + Vue Router 4 |
-| 包管理 | pnpm 9 |
+| 版本 | v0.2 |
+| 编制日期 | 2026-12-03 |
+| 承接 BRD | [BRD v0.2](../../01-requirement-document/TSVueAdmin-重构项目业务需求BRD-v0.1.md) |
+| 技术栈 | Vue 3.5 + TypeScript 6.0 + Vite 8.4 + Element Plus 2.14 + Pinia 4.1 + Vue Router 4.5 |
+| 包管理 | npm（`frontend/package-lock.json`） |
 
 ## 变更历史
 
 | 日期 | 版本 | 变更内容 | 依据 |
 |------|------|----------|------|
 | 2026-12-01 | v0.1 | 首版，功能规格 + 技术映射 | BRD v0.1 + 源项目扫描 |
+| 2026-12-03 | v0.2 | 修正元信息：承接 BRD 路径、包管理 pnpm→npm、依赖版本与目录结构对齐 `frontend/package.json` 及实际工程 | 文档元信息核查 |
 
 ---
 
@@ -23,105 +24,60 @@
 
 | 类别 | 库 | 版本 | 用途 |
 |------|-----|------|------|
-| 框架 | Vue | ^3.5.13 | 核心框架 |
-| 语言 | TypeScript | ^5.6.0 | 类型安全 |
-| 构建 | Vite | ^6.0.0 | 开发服务器 + 构建 |
-| 路由 | Vue Router | ^4.4.0 | SPA 路由 |
-| 状态 | Pinia | ^2.2.0 | Store 管理 |
-| UI | Element Plus | ^2.9.0 | 组件库 |
-| 图标 | @element-plus/icons-vue | ^2.3.0 | Element Plus 图标 |
-| HTTP | axios | ^1.7.0 | 请求库 |
-| Mock | vite-plugin-mock | ^3.0.0 | Mock Server |
+| 框架 | vue | ^3.5.46 | 核心框架 |
+| 语言 | typescript | ~6.0.3 | 类型安全 |
+| 构建 | vite | ^8.4.0 | 开发服务器 + 构建 |
+| 路由 | vue-router | ^4.5.0 | SPA 路由 |
+| 状态 | pinia | ^4.1.0 | Store 管理 |
+| UI | element-plus | ^2.14.9 | 组件库（按需引入） |
+| 图标 | @element-plus/icons-vue | ^2.3.2 | Element Plus 图标 |
+| HTTP | axios | ^1.21.1 | 请求库 |
+| Cookie | js-cookie | ^3.0.8 | Token 持久化 |
+| 进度 | nprogress | ^0.2.0 | 路由加载进度条 |
+| 样式 | sass | ^1.108.2 | SCSS 编译 |
+| 样式重置 | normalize.css | ^8.0.1 | 基础样式重置 |
+| Mock | vite-plugin-mock | ^3.0.2 | 开发期 Mock（仅 dev，dist 构建关闭） |
 | SVG | vite-plugin-svg-icons | ^2.0.1 | SVG Sprite |
-| 样式 | sass | ^1.77.0 | SCSS 编译 |
-| Cookie | js-cookie | ^3.0.5 | Token 持久化 |
-| 进度 | nprogress | ^0.2.0 | 页面加载进度条 |
-| 类型 | @types/js-cookie | ^3.0.6 | js-cookie 类型 |
-| 类型 | @types/nprogress | ^0.2.3 | nprogress 类型 |
-| Vue 工具 | @vitejs/plugin-vue | ^5.1.0 | Vite Vue 插件 |
+| 自动导入 | unplugin-auto-import / unplugin-vue-components | ^21.1.0 / ^32.1.0 | API / 组件自动导入 |
+| 类型检查 | vue-tsc | ^3.3.14 | strict 类型检查 |
+| 测试 | vitest / @vue/test-utils / jsdom | ^5.1.2 / ^2.6.0 / ^31.0.1 | 单元测试 |
+| 规范 | eslint / prettier | ^10.0.1 / ^3.10.1 | 代码规范与格式化 |
 
 ## 1.2 目录结构
 
 ```
 frontend/
-├── index.html                    # Vite 入口 HTML
+├── index.html                      # Vite 入口 HTML
 ├── package.json
-├── pnpm-lock.yaml
-├── tsconfig.json
-├── vite.config.ts
-├── env.d.ts
-├── .env.development
-├── .env.production
+├── package-lock.json               # npm 锁文件
+├── vite.config.ts                  # 插件 / alias / mock / CDN
+├── vitest.config.ts                # 单测配置（jsdom）
+├── vitest.setup.ts
+├── tsconfig.json / tsconfig.app.json / tsconfig.node.json
+├── eslint.config.js / .prettierrc.json / .prettierignore / .editorconfig
+├── .env.development / .env.production / .env.preview
+├── mock/                           # 开发期 Mock（user.ts / table.ts）
 ├── public/
-│   └── favicon.ico
 └── src/
-    ├── main.ts                   # 应用入口
-    ├── App.vue                   # 根组件
-    ├── permission.ts             # 路由守卫
-    ├── settings.ts               # 全局设置
+    ├── main.ts                     # 应用入口
+    ├── App.vue                     # 根组件（el-config-provider）
+    ├── permission.ts               # 路由守卫 + NProgress
+    ├── settings.ts                 # 全局设置
     ├── vite-env.d.ts
-    ├── api/                      # API 层（从 src 根目录移）
-    │   ├── user.ts
-    │   └── table.ts
-    ├── assets/
-    │   ├── 404_images/
-    │   └── styles/               # 全局 SCSS
-    │       ├── index.scss
-    │       ├── variables.scss
-    │       ├── mixin.scss
-    │       ├── sidebar.scss
-    │       └── element-plus.scss
-    ├── components/
-    │   ├── Breadcrumb/
-    │   ├── Hamburger/
-    │   └── SvgIcon/
-    ├── icons/
-    │   ├── index.ts
-    │   └── svg/                  # 所有 SVG 文件
+    ├── auto-imports.d.ts           # unplugin 自动生成
+    ├── components.d.ts             # unplugin 自动生成
+    ├── api/                        # user.ts / table.ts（含 *.test.ts）
+    ├── assets/styles/              # index / variables / mixin / sidebar / element-plus / transition
+    ├── components/                 # Breadcrumb / Hamburger / SvgIcon
+    ├── icons/                      # index.ts + svg/
     ├── layout/
     │   ├── index.vue
-    │   ├── components/
-    │   │   ├── Navbar.vue
-    │   │   ├── Sidebar/
-    │   │   │   ├── index.vue
-    │   │   │   ├── Item.vue
-    │   │   │   ├── SidebarItem.vue
-    │   │   │   ├── Link.vue
-    │   │   │   └── Logo.vue
-    │   │   ├── AppMain.vue
-    │   │   └── index.ts
-    │   └── composables/
-    │       └── useResize.ts
-    ├── router/
-    │   └── index.ts
-    ├── stores/
-    │   ├── index.ts
-    │   ├── app.ts
-    │   ├── settings.ts
-    │   └── user.ts
-    ├── utils/
-    │   ├── auth.ts
-    │   ├── request.ts
-    │   ├── get-page-title.ts
-    │   ├── validate.ts
-    │   └── index.ts
-    └── views/
-        ├── login/index.vue
-        ├── dashboard/index.vue
-        ├── form/index.vue
-        ├── table/index.vue
-        ├── tree/index.vue
-        ├── nested/
-        │   ├── menu1/
-        │   │   ├── index.vue
-        │   │   ├── menu1-1/index.vue
-        │   │   ├── menu1-2/index.vue
-        │   │   ├── menu1-2/
-        │   │   │   ├── menu1-2-1/index.vue
-        │   │   │   └── menu1-2-2/index.vue
-        │   │   └── menu1-3/index.vue
-        │   └── menu2/index.vue
-        └── 404.vue
+    │   ├── components/             # Navbar.vue / AppMain.vue / Sidebar{index,SidebarItem,Logo}
+    │   └── composables/useResize.ts
+    ├── router/index.ts
+    ├── stores/                     # app.ts / user.ts / settings.ts（含测试）
+    ├── utils/                      # auth / request / get-page-title / validate / index
+    └── views/                      # login / dashboard / form / table / tree / nested / 404
 ```
 
 ---
@@ -167,16 +123,16 @@ frontend/
 ## PC-1 Vite 项目脚手架
 
 - **主归属 FR**: FR-01（BR-A01/A02/A03）
-- **用户故事**: 作为开发者，我希望克隆项目后直接 `pnpm install && pnpm dev` 即可启动
+- **用户故事**: 作为开发者，我希望克隆项目后直接 `npm install && npm run dev` 即可启动
 - **技术方案**:
-  - `pnpm create vite@latest . -- --template vue-ts` 生成基础脚手架
+  - `npm create vite@latest . -- --template vue-ts` 生成基础脚手架
   - 安装 Element Plus、Pinia、Vue Router、axios、js-cookie、nprogress、vite-plugin-mock、vite-plugin-svg-icons、sass
   - 配置 vite.config.ts（resolve alias、svg 插件、mock 插件、scss 全局变量）
   - 配置 tsconfig.json（strict、baseUrl、paths）
   - 配置 .env.development / .env.production（VITE_BASE_API）
 - **验收标准**:
-  1. `pnpm dev` 启动后访问 http://localhost:5173 显示 Element Plus Button
-  2. `pnpm build` 无 TypeScript 错误
+  1. `npm run dev` 启动后访问 http://localhost:9528 显示登录页
+  2. `npm run build` 无 TypeScript 错误
   3. HMR 修改 .vue 文件实时刷新
 
 ## PC-2 路由系统
@@ -214,9 +170,9 @@ frontend/
   })
 
   export function resetRouter() {
-    const newRouter = createRouter({ history: createWebHashHistory(), routes: constantRoutes })
-    router.matcher = newRouter.matcher
-  }
+  // Vue Router 4 移除了 matcher 重新赋值；动态路由场景改用 router.removeRoute() 逐条移除
+  // 当前为固定路由表，无需重置，保留空实现以兼容既有调用点
+}
 
   export default router
   ```
@@ -406,14 +362,14 @@ frontend/
 
 | # | 任务 | 产出 |
 |---|------|------|
-| 1 | pnpm create vite@6 生成 vue-ts 模板 | 基础项目 |
+| 1 | `npm create vite@latest` 生成 vue-ts 模板 | 基础项目 |
 | 2 | 安装全部依赖（Element Plus, Pinia, Vue Router, axios, js-cookie, nprogress, vite-plugin-mock, vite-plugin-svg-icons, sass） | package.json |
 | 3 | 配置 vite.config.ts（alias / svg / mock / scss 注入 / server port 9528） | vite.config.ts |
 | 4 | 配置 tsconfig.json（strict / paths / baseUrl） | tsconfig.json |
 | 5 | 配置 .env.development / .env.production | env 文件 |
 | 6 | main.ts 注册 Element Plus + Pinia + Vue Router | main.ts |
 | 7 | App.vue 最小占位 | App.vue |
-| 8 | `pnpm dev` + `pnpm build` 验证 | 通过 |
+| 8 | `npm run dev` + `npm run build` 验证 | 通过 |
 
 ## MS-1 核心框架 + 登录
 

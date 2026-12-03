@@ -1,0 +1,93 @@
+# 追溯注册表（机器可读事实源）
+# 位置约定：doc/02-project-devops/01-solution-design/traceability.yaml
+# 说明：本文件聚合需求编号关联关系；由 scripts/trace_check.py（如项目提供）校验。
+# 变更要求：与 Markdown 文档同步更新，不允许只改一边。
+
+project: "{项目名}"
+version: "0.1"
+updated_at: "{YYYY-MM-DD}"
+source_documents:
+  brd: "doc/01-requirement-document/{BRD 文件名}.md"
+  prd: "doc/02-project-devops/01-solution-design/{PRD 文件名}.md"
+  task_breakdown: null
+
+# 子系统 / 模块注册（SYS-{NN}-{slug} / MOD-{NN}-{slug}；MOD 编号段必须与所属 SYS 一致）
+module_registry:
+  systems:
+    - id: SYS-01
+      slug: app-shell
+      name: "应用外壳与通用层"
+      modules:
+        - id: MOD-01
+          slug: scaffold
+          name: "工程脚手架"
+  exceptions: []
+
+# 业务能力
+business_capabilities:
+  - id: BC-01
+    name: ""
+    fr: [FR-01]
+
+# 功能需求（权威定义在 BRD，本处仅登记关联）
+functional_requirements:
+  - id: FR-01
+    name: ""
+    bc: BC-01
+    priority: P0
+    target_version: v1.0
+    status: planned        # planned | in_progress | delivered
+    delivered_at: null
+    pc: [PC-1]
+    modules: [MOD-01]
+
+# 非功能需求
+non_functional_requirements:
+  - id: NFR-01
+    category: performance
+    metric: ""
+    target: ""
+    applicable_bc: [BC-01]
+
+# 产品能力（PRD 定义）
+product_capabilities:
+  - id: PC-1
+    name: ""
+    fr: [FR-01]
+    modules: [MOD-01]
+
+# 模块需求（模块 spec.md 定义）
+module_requirements:
+  - id: REQ-01
+    module: MOD-01
+    fr: [FR-01]
+    status: planned
+
+# 任务卡（模块 tasks.md 定义）
+tasks:
+  - id: T-01
+    module: MOD-01
+    req: [REQ-01]
+    status: todo           # todo | doing | done
+    delivered_at: null
+
+# 代码工件映射（源码 @req 锚点）
+code_artifacts:
+  - path: "src/..."
+    symbol: ""
+    req: [REQ-01]
+
+# 编号分配指针（新增编号时先读这里再自增）
+id_allocator:
+  req_next: 2
+  task_next: 2
+
+# 统计（供校验脚本核对）
+stats:
+  bc: 1
+  fr: 1
+  nfr: 1
+  pc: 1
+  req: 1
+  task: 1
+  code_artifacts: 1
